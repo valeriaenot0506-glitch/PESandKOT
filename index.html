@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПЁСиКОТ - Зоотовары</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Убираем проблемные мета-теги -->
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <img src="images/loader1.gif" alt="Загрузка" class="preloader-gif" id="preloaderGif">
+        <div class="preloader-text">ПЁСиКОТ</div>
+        <div class="preloader-subtext" id="loadingText">Загрузка товаров...</div>
+        <div class="preloader-tip" id="loadingTip">🐾 Для ваших питомцев только лучшее</div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Поиск товаров...">
+            <button id="searchBtn"><img src="images/search.png" class="icon-btn" alt="Найти"></button>
+        </div>
+        <nav class="nav-links">
+            <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> Каталог</a>
+            <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+            <a href="profile.html" id="profileLink"><img src="images/user.png" class="icon" alt="Профиль"> Профиль</a>
+            <a href="admin.html" id="adminLink" style="display:none;" class="admin-link"><img src="images/admin.png" class="icon" alt="Админка"> Админка</a>
+            <a href="login.html" id="loginLink"><img src="images/login.png" class="icon" alt="Вход"> Вход</a>
+            <a href="#" id="logoutBtn" style="display:none;"><img src="images/logout.png" class="icon" alt="Выход"> Выйти</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <h1>Всё для любимых питомцев</h1>
+            <p>Корма, игрушки, аксессуары с доставкой по всей России</p>
+            <a href="catalog.html" class="btn-primary"><img src="images/catalog.png" class="icon-btn" alt="Каталог"> В каталог</a>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2>Категории</h2>
+            <div class="categories-grid">
+                <a href="catalog.html?pet=cat" class="category-card">
+                    <img src="images/cat.png" data-static="images/cat.png" data-gif="images/cat.gif" class="icon-category" alt="Кошки">
+                    Кошки
+                </a>
+                <a href="catalog.html?pet=dog" class="category-card">
+                    <img src="images/dog.png" data-static="images/dog.png" data-gif="images/dog.gif" class="icon-category" alt="Собаки">
+                    Собаки
+                </a>
+                <a href="catalog.html?pet=rodent" class="category-card">
+                    <img src="images/rodent.png" data-static="images/rodent.png" data-gif="images/rodent.gif" class="icon-category" alt="Грызуны">
+                    Грызуны
+                </a>
+                <a href="catalog.html?pet=bird" class="category-card">
+                    <img src="images/bird.png" data-static="images/bird.png" data-gif="images/bird.gif" class="icon-category" alt="Птицы">
+                    Птицы
+                </a>
+                <a href="catalog.html?pet=fish" class="category-card">
+                    <img src="images/fish.png" data-static="images/fish.png" data-gif="images/fish.gif" class="icon-category" alt="Рыбы">
+                    Рыбы
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>ПЁСиКОТ</h3>
+                <p>Интернет-магазин зоотоваров</p>
+                <p>С заботой о ваших питомцах с 2022 года</p>
+            </div>
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <p>📍 г. Королёв, микрорайон Болшево, ул. Пушкинская, д. 15</p>
+                <p>📞 +7 (495) 123-45-67</p>
+                <p>✉️ info@pesikot.ru</p>
+                <p>⏰ Ежедневно: 10:00 - 20:00</p>
+            </div>
+            <div class="footer-column">
+                <h3>Информация</h3>
+                <p><a href="about.html">О магазине</a></p>
+                <p><a href="delivery.html">Доставка и оплата</a></p>
+                <p><a href="return.html">Возврат товара</a></p>
+                <p><a href="privacy.html">Политика конфиденциальности</a></p>
+            </div>
+            <div class="footer-column">
+                <h3>Реквизиты</h3>
+                <p>ООО «ПЁСиКОТ»</p>
+                <p>ИНН: 7735195292</p>
+                <p>ОГРН: 1227700374065</p>
+                <p>г. Москва, г. Зеленоград</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2022-2026 ПЁСиКОТ. Все права защищены.</p>
+            <p>Дипломный проект студентки 3 курса Долгушиной Валерии Викторовны</p>
+            <p>ГАПОУ ТО «Тюменский техникум строительной индустрии и городского хозяйства»</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCbY2-UqfVaPtl5UeU6lDl4yiCIVHumlXI",
+        authDomain: "petshop-82450.firebaseapp.com",
+        projectId: "petshop-82450",
+        storageBucket: "petshop-82450.firebasestorage.app",
+        messagingSenderId: "915199184769",
+        appId: "1:915199184769:web:ad9dae9f01e0797b29e280"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+    window.auth = firebase.auth();
+    console.log('✅ Firebase инициализирован');
+</script>
+
+<script src="js/firebase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+    // Ротация прелоадера
+    const gifList = ['images/loader1.gif','images/loader2.gif','images/loader3.gif','images/loader4.gif','images/loader5.gif'];
+    const loadingTexts = ['Загрузка товаров...','Подготовка каталога...','Упаковываем заказы...','Кормим питомцев...','Ищем лучшие цены...'];
+    const tips = ['🐾 Кошки обожают игрушки-мышки!','🐶 Собакам нужны ежедневные прогулки','🐹 Грызуны любят лабиринты','🐦 Попугаям нужны зеркала','🐟 Рыбкам важен чистый аквариум'];
+    let idx = 0;
+    const gifEl = document.getElementById('preloaderGif');
+    const textEl = document.getElementById('loadingText');
+    const tipEl = document.getElementById('loadingTip');
+    if (gifEl) {
+        const interval = setInterval(() => { idx = (idx+1)%gifList.length; gifEl.src = gifList[idx]; if(textEl) textEl.textContent = loadingTexts[idx%loadingTexts.length]; if(tipEl) tipEl.textContent = tips[idx%tips.length]; }, 1500);
+        window.addEventListener('load', () => { clearInterval(interval); const preloader = document.getElementById('preloader'); if(preloader){ preloader.classList.add('hidden'); setTimeout(()=>preloader.style.display='none',500); } });
+    }
+    window.addEventListener('load', () => { const preloader = document.getElementById('preloader'); if(preloader){ setTimeout(()=>{ preloader.classList.add('hidden'); setTimeout(()=>preloader.style.display='none',500); },800); } });
+</script>
+</body>
+</html>

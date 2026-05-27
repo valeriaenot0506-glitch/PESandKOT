@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПЁСиКОТ - Возврат товара</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .return-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .return-section h2 {
+            color: #15803d;
+            margin-bottom: 1rem;
+            border-left: 4px solid #22c55e;
+            padding-left: 1rem;
+        }
+        .return-steps {
+            list-style: none;
+            padding: 0;
+        }
+        .return-steps li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: #15803d;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <body>
+<!-- PRELOADER С РОТАЦИЕЙ GIF -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <img src="images/loader1.gif" alt="Загрузка" class="preloader-gif" id="preloaderGif">
+        <div class="preloader-text">ПЁСиКОТ</div>
+        <div class="preloader-subtext" id="loadingText">Загрузка товаров...</div>
+        <div class="preloader-tip" id="loadingTip">🐾 Для ваших питомцев только лучшее</div>
+    </div>
+</div>
+
+    <header class="header">
+    </header>
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Поиск товаров...">
+                <button id="searchBtn"><img src="images/search.png" class="icon-btn" alt="Найти"></button>
+            </div>
+            <nav class="nav-links">
+                <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> Каталог</a>
+                <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+                <a href="profile.html" id="profileLink"><img src="images/user.png" class="icon" alt="Профиль"> Профиль</a>
+                <a href="admin.html" id="adminLink" style="display:none;" class="admin-link"><img src="images/admin.png" class="icon" alt="Админка"> Админка</a>
+                <a href="login.html" id="loginLink"><img src="images/login.png" class="icon" alt="Вход"> Вход</a>
+                <a href="#" id="logoutBtn" style="display:none;"><img src="images/logout.png" class="icon" alt="Выход"> Выйти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Возврат товара</h1>
+        
+        <div class="return-section">
+            <h2>Условия возврата</h2>
+            <p>Вы можете вернуть товар надлежащего качества в течение 14 дней с момента получения, если он не подошел по форме, габаритам, фасону, расцветке, размеру или комплектации.</p>
+            
+            <div class="warning-box">
+                <strong>⚠️ Важно:</strong> Товар должен быть не в употреблении, сохранены его товарный вид, потребительские свойства, пломбы, фабричные ярлыки, а также товарный чек.
+            </div>
+        </div>
+
+        <div class="return-section">
+            <h2>Товары, не подлежащие возврату</h2>
+            <ul style="padding-left: 1.5rem; line-height: 1.8;">
+                <li>Лекарственные препараты для животных (в соответствии с Постановлением Правительства РФ)</li>
+                <li>Корма и лакомства (вскрытая упаковка)</li>
+                <li>Товары для груминга (ножницы, когтерезы, машинки для стрижки)</li>
+                <li>Товары, имеющие индивидуально-определенные свойства</li>
+            </ul>
+        </div>
+
+        <div class="return-section">
+            <h2>Как вернуть товар</h2>
+            <ul class="return-steps">
+                <li><span class="step-number">1</span> Свяжитесь с нами по телефону +7 (495) 123-45-67 или email info@pesikot.ru</li>
+                <li><span class="step-number">2</span> Сообщите номер заказа и причину возврата</li>
+                <li><span class="step-number">3</span> Дождитесь подтверждения от менеджера</li>
+                <li><span class="step-number">4</span> Передайте товар курьеру или привезите в магазин</li>
+                <li><span class="step-number">5</span> Получите возврат денежных средств</li>
+            </ul>
+        </div>
+
+        <div class="return-section">
+            <h2>Сроки возврата денежных средств</h2>
+            <p>Возврат денежных средств осуществляется в течение 5-10 рабочих дней после получения и проверки товара:</p>
+            <ul style="padding-left: 1.5rem; margin-top: 0.5rem;">
+                <li><strong>Оплата банковской картой</strong> — возврат на карту в течение 3-7 дней</li>
+                <li><strong>Оплата наличными</strong> — возврат в магазине при предъявлении чека</li>
+                <li><strong>Оплата через СБП</strong> — возврат на счет в течение 3 дней</li>
+            </ul>
+        </div>
+    </main>
+
+ <footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>ПЁСиКОТ</h3>
+                <p>Интернет-магазин зоотоваров</p>
+                <p>С заботой о ваших питомцах с 2022 года</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <p>📍 г. Королёв, микрорайон Болшево, ул. Пушкинская, д. 15</p>
+                <p>📞 +7 (495) 123-45-67</p>
+                <p>✉️ info@pesikot.ru</p>
+                <p>⏰ Ежедневно: 10:00 - 20:00</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Информация</h3>
+                <p><a href="about.html">О магазине</a></p>
+                <p><a href="delivery.html">Доставка и оплата</a></p>
+                <p><a href="return.html">Возврат товара</a></p>
+                <p><a href="privacy.html">Политика конфиденциальности</a></p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Реквизиты</h3>
+                <p>ООО «ПЁСиКОТ»</p>
+                <p>ИНН: 7735195292</p>
+                <p>ОГРН: 1227700374065</p>
+                <p>г. Москва, г. Зеленоград</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        updateCartCount();
+        updateAuthUI();
+        
+        document.getElementById('searchBtn')?.addEventListener('click', function() {
+            var searchVal = document.getElementById('searchInput').value;
+            if (searchVal) window.location.href = 'catalog.html?search=' + encodeURIComponent(searchVal);
+        });
+        document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') document.getElementById('searchBtn').click();
+        });
+    </script>
+<script>
+    // Ротация GIF и текстов загрузки
+    const gifList = [
+        'images/loader1.gif',
+        'images/loader2.gif',
+        'images/loader3.gif',
+        'images/loader4.gif',
+        'images/loader5.gif'
+    ];
+    
+    const loadingTexts = [
+        'Загрузка товаров...',
+        'Подготовка каталога...',
+        'Упаковываем заказы...',
+        'Кормим питомцев...',
+        'Ищем лучшие цены...',
+        'Загружаем игрушки...',
+        'Проверяем наличие...',
+        'Всё для ваших любимцев...'
+    ];
+    
+    const tips = [
+        '🐾 Кошки обожают игрушки-мышки!',
+        '🐶 Собакам нужны ежедневные прогулки',
+        '🐹 Грызуны любят лабиринты и туннели',
+        '🐦 Попугаям нужны зеркала и колокольчики',
+        '🐟 Рыбкам важен чистый аквариум',
+        '💧 Свежая вода — залог здоровья питомца',
+        '🦷 Регулярно чистите зубы животным',
+        '🏠 У питомца должно быть своё место'
+    ];
+    
+    let currentIndex = 0;
+    const gifElement = document.getElementById('preloaderGif');
+    const textElement = document.getElementById('loadingText');
+    const tipElement = document.getElementById('loadingTip');
+    
+    // Меняем GIF каждые 1.5 секунды
+    if (gifElement) {
+        const interval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % gifList.length;
+            gifElement.src = gifList[currentIndex];
+            
+            if (textElement) {
+                textElement.textContent = loadingTexts[currentIndex % loadingTexts.length];
+            }
+            if (tipElement) {
+                tipElement.textContent = tips[currentIndex % tips.length];
+            }
+        }, 1500);
+        
+        // Очищаем интервал после загрузки страницы
+        window.addEventListener('load', function() {
+            clearInterval(interval);
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                    }, 500);
+                }, 500);
+            }
+        });
+    }
+    
+    // Скрываем preloader после полной загрузки
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 800);
+        }
+    });
+</script>
+</body>
+</html>

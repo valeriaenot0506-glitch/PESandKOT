@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заполнение Firestore</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1e293b; color: #22c55e; }
+        .status { background: #0f172a; padding: 20px; border-radius: 12px; margin-top: 20px; white-space: pre-wrap; max-height: 500px; overflow-y: auto; }
+        h1 { color: #22c55e; }
+        .success { color: #22c55e; }
+        .error { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <body>
+<!-- PRELOADER С РОТАЦИЕЙ GIF -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <img src="images/loader1.gif" alt="Загрузка" class="preloader-gif" id="preloaderGif">
+        <div class="preloader-text">ПЁСиКОТ</div>
+        <div class="preloader-subtext" id="loadingText">Загрузка товаров...</div>
+        <div class="preloader-tip" id="loadingTip">🐾 Для ваших питомцев только лучшее</div>
+    </div>
+</div>
+
+    <header class="header">
+    </header>
+    <h1>🔥 Заполнение Firestore данными</h1>
+    <div id="status" class="status">⏳ Подключение к Firebase...</div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
+        import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js';
+        
+        // ТВОИ НАСТРОЙКИ FIREBASE (уже вставлены)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCbY2-UqfVaPtl5UeU6lDl4yiCIVHumlXI",
+            authDomain: "petshop-82450.firebaseapp.com",
+            projectId: "petshop-82450",
+            storageBucket: "petshop-82450.firebasestorage.app",
+            messagingSenderId: "915199184769",
+            appId: "1:915199184769:web:ad9dae9f01e0797b29e280"
+        };
+        
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const statusDiv = document.getElementById('status');
+        
+        function log(message, isError = false) {
+            statusDiv.innerHTML += '\n' + (isError ? '❌ ' : '✅ ') + message;
+            console.log(message);
+        }
+        
+        // ТОВАРЫ (10 штук)
+        const products = [
+            { id: 1, name: "Корм Acana для кошек", price: 2450, oldPrice: 2900, stock: 15, petType: "cat", brand: "Acana", imageUrl: "https://images.unsplash.com/photo-1568152950566-c1bf43f4ab94?w=300", description: "Полнорационный сухой корм для кошек.", isPopular: true, isActive: true, rating: 4.5, reviewsCount: 0 },
+            { id: 2, name: "Корм Royal Canin для собак", price: 3200, oldPrice: null, stock: 8, petType: "dog", brand: "Royal Canin", imageUrl: "https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=300", description: "Для собак мелких пород.", isPopular: true, isActive: true, rating: 4.8, reviewsCount: 0 },
+            { id: 3, name: "Наполнитель древесный", price: 450, oldPrice: null, stock: 30, petType: "cat", brand: "Clean Paws", imageUrl: null, image: "🪵", description: "Экологичный наполнитель 10л.", isPopular: false, isActive: true, rating: 0, reviewsCount: 0 },
+            { id: 4, name: "Игрушка-мышка", price: 180, oldPrice: 250, stock: 50, petType: "cat", brand: "Trixie", imageUrl: null, image: "🐭", description: "Мягкая игрушка с кошачьей мятой.", isPopular: true, isActive: true, rating: 0, reviewsCount: 0 },
+            { id: 5, name: "Когтеточка-домик", price: 1890, oldPrice: null, stock: 5, petType: "cat", brand: "Zigzag", imageUrl: null, image: "🏠", description: "Когтеточка с домиком.", isPopular: false, isActive: true, rating: 0, reviewsCount: 0 },
+            { id: 6, name: "Корм Little One для грызунов", price: 380, oldPrice: null, stock: 20, petType: "rodent", brand: "Little One", imageUrl: null, image: "🐹", description: "Зерновая смесь для хомяков.", isPopular: false, isActive: true, rating: 0, reviewsCount: 0 },
+            { id: 7, name: "Шлейка для собак", price: 650, oldPrice: 890, stock: 12, petType: "dog", brand: "PetMaster", imageUrl: null, image: "🦮", description: "Нейлоновая шлейка.", isPopular: true, isActive: true, rating: 0, reviewsCount: 0 },
+            { id: 8, name: "Клетка для птиц", price: 3450, oldPrice: null, stock: 3, petType: "bird", brand: "Ferplast", imageUrl: null, image: "🐦", description: "Просторная клетка для попугаев.", isPopular: false, isActive: true, rating: 0, reviewsCount: 0 },
+            { id: 9, name: "Фильтр для аквариума", price: 1250, oldPrice: 1500, stock: 7, petType: "fish", brand: "Aquael", imageUrl: null, image: "🐟", description: "Внутренний фильтр.", isPopular: false, isActive: true, rating: 0, reviewsCount: 0 },
+            { id: 10, name: "Сухой корм Hill's для кошек", price: 2890, oldPrice: null, stock: 10, petType: "cat", brand: "Hill's", imageUrl: null, image: "🐱", description: "Для стерилизованных кошек.", isPopular: true, isActive: true, rating: 0, reviewsCount: 0 }
+        ];
+        
+        // ПОЛЬЗОВАТЕЛИ
+        const users = [
+            { email: "admin@petshop.ru", password: "admin123", name: "Администратор", role: "admin", phone: "+7 (999) 111-22-33", address: "г. Москва" },
+            { email: "user@petshop.ru", password: "user123", name: "Иван Петров", role: "user", phone: "+7 (999) 123-45-67", address: "г. Королёв" }
+        ];
+        
+        async function clearCollection(collectionName) {
+            const snapshot = await getDocs(collection(db, collectionName));
+            for (const docSnap of snapshot.docs) {
+                await deleteDoc(doc(db, collectionName, docSnap.id));
+            }
+            if (snapshot.size > 0) {
+                log(`Очищена коллекция ${collectionName} (${snapshot.size} документов)`);
+            }
+        }
+        
+        async function init() {
+            try {
+                log('🔄 Начинаем заполнение базы данных...');
+                
+                // Очищаем старые данные
+                log('Очистка старых данных...');
+                await clearCollection('products');
+                await clearCollection('users');
+                
+                // Добавляем товары
+                log(`\n📦 Добавление ${products.length} товаров:`);
+                for (const product of products) {
+                    await addDoc(collection(db, 'products'), product);
+                    log(`   ✅ ${product.name} - ${product.price} ₽`);
+                }
+                
+                // Добавляем пользователей
+                log(`\n👥 Добавление ${users.length} пользователей:`);
+                for (const user of users) {
+                    await addDoc(collection(db, 'users'), user);
+                    log(`   ✅ ${user.email} (${user.role})`);
+                }
+                
+                log('\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+                log('🎉 БАЗА ДАННЫХ УСПЕШНО ЗАПОЛНЕНА!');
+                log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+                log('\n📊 В Firestore добавлено:');
+                log(`   📦 Товаров: ${products.length}`);
+                log(`   👥 Пользователей: ${users.length}`);
+                log('\n🔐 ТЕСТОВЫЕ АККАУНТЫ:');
+                log(`   👑 Админ: admin@petshop.ru / admin123`);
+                log(`   👤 Пользователь: user@petshop.ru / user123`);
+                log('\n✅ Можешь закрыть эту страницу и открыть index.html');
+                
+            } catch (error) {
+                log(error.message, true);
+                log('❌ ОШИБКА! Проверь интернет и настройки Firebase', true);
+            }
+        }
+        
+        init();
+    </script>
+<script>
+    // Ротация GIF и текстов загрузки
+    const gifList = [
+        'images/loader1.gif',
+        'images/loader2.gif',
+        'images/loader3.gif',
+        'images/loader4.gif',
+        'images/loader5.gif'
+    ];
+    
+    const loadingTexts = [
+        'Загрузка товаров...',
+        'Подготовка каталога...',
+        'Упаковываем заказы...',
+        'Кормим питомцев...',
+        'Ищем лучшие цены...',
+        'Загружаем игрушки...',
+        'Проверяем наличие...',
+        'Всё для ваших любимцев...'
+    ];
+    
+    const tips = [
+        '🐾 Кошки обожают игрушки-мышки!',
+        '🐶 Собакам нужны ежедневные прогулки',
+        '🐹 Грызуны любят лабиринты и туннели',
+        '🐦 Попугаям нужны зеркала и колокольчики',
+        '🐟 Рыбкам важен чистый аквариум',
+        '💧 Свежая вода — залог здоровья питомца',
+        '🦷 Регулярно чистите зубы животным',
+        '🏠 У питомца должно быть своё место'
+    ];
+    
+    let currentIndex = 0;
+    const gifElement = document.getElementById('preloaderGif');
+    const textElement = document.getElementById('loadingText');
+    const tipElement = document.getElementById('loadingTip');
+    
+    // Меняем GIF каждые 1.5 секунды
+    if (gifElement) {
+        const interval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % gifList.length;
+            gifElement.src = gifList[currentIndex];
+            
+            if (textElement) {
+                textElement.textContent = loadingTexts[currentIndex % loadingTexts.length];
+            }
+            if (tipElement) {
+                tipElement.textContent = tips[currentIndex % tips.length];
+            }
+        }, 1500);
+        
+        // Очищаем интервал после загрузки страницы
+        window.addEventListener('load', function() {
+            clearInterval(interval);
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                    }, 500);
+                }, 500);
+            }
+        });
+    }
+    
+    // Скрываем preloader после полной загрузки
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 800);
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПЁСиКОТ - О магазине</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .about-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .about-section h2 {
+            color: #15803d;
+            margin-bottom: 1rem;
+            border-left: 4px solid #22c55e;
+            padding-left: 1rem;
+        }
+        .about-section p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #334155;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .feature-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .feature-card h3 {
+            color: #15803d;
+            margin-bottom: 0.5rem;
+        }
+        .contacts-info {
+            background: #dcfce7;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <body>
+<!-- PRELOADER С РОТАЦИЕЙ GIF -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <img src="images/loader1.gif" alt="Загрузка" class="preloader-gif" id="preloaderGif">
+        <div class="preloader-text">ПЁСиКОТ</div>
+        <div class="preloader-subtext" id="loadingText">Загрузка товаров...</div>
+        <div class="preloader-tip" id="loadingTip">🐾 Для ваших питомцев только лучшее</div>
+    </div>
+</div>
+
+    <header class="header">
+    </header>
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Поиск товаров...">
+                <button id="searchBtn"><img src="images/search.png" class="icon-btn" alt="Найти"></button>
+            </div>
+            <nav class="nav-links">
+                <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> Каталог</a>
+                <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+                <a href="profile.html" id="profileLink"><img src="images/user.png" class="icon" alt="Профиль"> Профиль</a>
+                <a href="admin.html" id="adminLink" style="display:none;" class="admin-link"><img src="images/admin.png" class="icon" alt="Админка"> Админка</a>
+                <a href="login.html" id="loginLink"><img src="images/login.png" class="icon" alt="Вход"> Вход</a>
+                <a href="#" id="logoutBtn" style="display:none;"><img src="images/logout.png" class="icon" alt="Выход"> Выйти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>О магазине</h1>
+        
+        <div class="about-section">
+            <h2>Кто мы</h2>
+            <p>ООО «ПЁСиКОТ» — молодой и динамично развивающийся зоомагазин, основанный в 2022 году. Мы специализируемся на розничной торговле кормами, товарами для ухода, аксессуарами и игрушками для домашних животных. Наш физический магазин расположен в микрорайоне Болшево г. Королёва по адресу: ул. Пушкинская, д. 15.</p>
+            <p>За время работы мы заслужили доверие сотен владельцев кошек, собак, грызунов, птиц и рыб. Наша миссия — делать заботу о питомцах простой, удобной и приятной.</p>
+        </div>
+
+        <div class="about-section">
+            <h2>Наши преимущества</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🐾 Только качественные товары</h3>
+                    <p>Мы сотрудничаем только с проверенными поставщиками и производителями</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚚 Быстрая доставка</h3>
+                    <p>Доставляем заказы по Королёву и ближайшим городам</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💳 Удобная оплата</h3>
+                    <p>Наличные, карты, онлайн-оплата — выбирайте удобный способ</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📞 Консультации</h3>
+                    <p>Поможем подобрать корм и аксессуары для вашего питомца</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>Наши реквизиты</h2>
+            <div class="contacts-info">
+                <p><strong>Полное наименование:</strong> Общество с ограниченной ответственностью «ПЁСиКОТ»</p>
+                <p><strong>ИНН/КПП:</strong> 7735195292</p>
+                <p><strong>ОГРН:</strong> 1227700374065</p>
+                <p><strong>Юридический адрес:</strong> г. Москва, г. Зеленоград, проезд Савёлкинский, д. 4, этаж/помещ. 22/ХХХ, ком. 2212</p>
+                <p><strong>Фактический адрес:</strong> Московская область, г. Королёв, микрорайон Болшево, ул. Пушкинская, д. 15</p>
+                <p><strong>Режим работы:</strong> Ежедневно с 10:00 до 20:00</p>
+                <p><strong>Телефон:</strong> +7 (495) 123-45-67</p>
+                <p><strong>Email:</strong> info@pesikot.ru</p>
+            </div>
+        </div>
+    </main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>ПЁСиКОТ</h3>
+                <p>Интернет-магазин зоотоваров</p>
+                <p>С заботой о ваших питомцах с 2022 года</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <p>📍 г. Королёв, микрорайон Болшево, ул. Пушкинская, д. 15</p>
+                <p>📞 +7 (495) 123-45-67</p>
+                <p>✉️ info@pesikot.ru</p>
+                <p>⏰ Ежедневно: 10:00 - 20:00</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Информация</h3>
+                <p><a href="about.html">О магазине</a></p>
+                <p><a href="delivery.html">Доставка и оплата</a></p>
+                <p><a href="return.html">Возврат товара</a></p>
+                <p><a href="privacy.html">Политика конфиденциальности</a></p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Реквизиты</h3>
+                <p>ООО «ПЁСиКОТ»</p>
+                <p>ИНН: 7735195292</p>
+                <p>ОГРН: 1227700374065</p>
+                <p>г. Москва, г. Зеленоград</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <script type="module" src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+<script>
+    // Ротация GIF и текстов загрузки
+    const gifList = [
+        'images/loader1.gif',
+        'images/loader2.gif',
+        'images/loader3.gif',
+        'images/loader4.gif',
+        'images/loader5.gif'
+    ];
+    
+    const loadingTexts = [
+        'Загрузка товаров...',
+        'Подготовка каталога...',
+        'Упаковываем заказы...',
+        'Кормим питомцев...',
+        'Ищем лучшие цены...',
+        'Загружаем игрушки...',
+        'Проверяем наличие...',
+        'Всё для ваших любимцев...'
+    ];
+    
+    const tips = [
+        '🐾 Кошки обожают игрушки-мышки!',
+        '🐶 Собакам нужны ежедневные прогулки',
+        '🐹 Грызуны любят лабиринты и туннели',
+        '🐦 Попугаям нужны зеркала и колокольчики',
+        '🐟 Рыбкам важен чистый аквариум',
+        '💧 Свежая вода — залог здоровья питомца',
+        '🦷 Регулярно чистите зубы животным',
+        '🏠 У питомца должно быть своё место'
+    ];
+    
+    let currentIndex = 0;
+    const gifElement = document.getElementById('preloaderGif');
+    const textElement = document.getElementById('loadingText');
+    const tipElement = document.getElementById('loadingTip');
+    
+    // Меняем GIF каждые 1.5 секунды
+    if (gifElement) {
+        const interval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % gifList.length;
+            gifElement.src = gifList[currentIndex];
+            
+            if (textElement) {
+                textElement.textContent = loadingTexts[currentIndex % loadingTexts.length];
+            }
+            if (tipElement) {
+                tipElement.textContent = tips[currentIndex % tips.length];
+            }
+        }, 1500);
+        
+        // Очищаем интервал после загрузки страницы
+        window.addEventListener('load', function() {
+            clearInterval(interval);
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                    setTimeout(() => {
+                        preloader.style.display = 'none';
+                    }, 500);
+                }, 500);
+            }
+        });
+    }
+    
+    // Скрываем preloader после полной загрузки
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 800);
+        }
+    });
+</script>
+</body>
+</html>

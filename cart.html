@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ПЁСиКОТ - Корзина</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Мобильные стили для корзины */
+        .auth-warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .auth-warning p { margin: 0; color: #92400e; font-size: 0.85rem; }
+        .auth-warning .btn-primary { 
+            background: #f59e0b; 
+            color: white; 
+            padding: 0.5rem 1rem; 
+            border-radius: 30px; 
+            text-decoration: none; 
+            font-weight: 500;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+        .auth-warning .btn-secondary {
+            background: #94a3b8;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+        
+        /* Карточка товара в корзине - мобильная адаптация */
+        .cart-item {
+            display: flex;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 0.8rem;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cart-item-image img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+        .cart-item-info {
+            flex: 1;
+            min-width: 0; /* Для корректного обтекания текста */
+        }
+        .cart-item-info h4 {
+            font-size: 0.85rem;
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .cart-item-price {
+            font-size: 0.8rem;
+            color: #15803d;
+            font-weight: 600;
+        }
+        .cart-item-quantity {
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .cart-item-quantity button {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .cart-item-quantity button:hover {
+            background: #dcfce7;
+            border-color: #22c55e;
+        }
+        .cart-item-quantity span {
+            min-width: 28px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .cart-item-total {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #15803d;
+            min-width: 70px;
+            text-align: right;
+        }
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 4px;
+            transition: all 0.2s;
+        }
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: scale(1.02);
+        }
+        .delete-btn img {
+            width: 14px;
+            height: 14px;
+        }
+        
+        /* Основная сетка корзины */
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        /* Блок итого */
+        .cart-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .cart-summary h3 {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #dcfce7;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.85rem;
+        }
+        .summary-row.total {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #15803d;
+            border-bottom: none;
+            margin-top: 0.3rem;
+            padding-top: 0.8rem;
+        }
+        
+        /* Кнопка оформления */
+        .btn-checkout {
+            cursor: pointer;
+            width: 100%;
+            border: none;
+            text-align: center;
+            display: block;
+            background: linear-gradient(135deg, #15803d, #22c55e);
+            padding: 0.8rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(21, 128, 61, 0.3);
+        }
+        .btn-checkout.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        
+        /* Пустая корзина */
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+        }
+        .empty-cart img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+        .empty-cart p {
+            color: #64748b;
+        }
+        .empty-cart a {
+            color: #15803d;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* ========== МОБИЛЬНАЯ АДАПТАЦИЯ ========== */
+        @media (max-width: 768px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .cart-summary {
+                position: static;
+                order: 2;
+            }
+            
+            .cart-items {
+                order: 1;
+            }
+            
+            .cart-item {
+                padding: 0.7rem;
+                gap: 0.6rem;
+            }
+            
+            .cart-item-image {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .cart-item-image img {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .cart-item-info h4 {
+                font-size: 0.8rem;
+            }
+            
+            .cart-item-price {
+                font-size: 0.75rem;
+            }
+            
+            .cart-item-quantity button {
+                width: 26px;
+                height: 26px;
+                font-size: 0.9rem;
+            }
+            
+            .cart-item-quantity span {
+                min-width: 24px;
+                font-size: 0.85rem;
+            }
+            
+            .cart-item-total {
+                font-size: 0.85rem;
+                min-width: 60px;
+            }
+            
+            .delete-btn {
+                width: 26px;
+                height: 26px;
+            }
+            
+            .auth-warning {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .auth-warning div {
+                display: flex;
+                gap: 0.8rem;
+                justify-content: center;
+            }
+        }
+        
+        /* Очень маленькие экраны (до 480px) */
+        @media (max-width: 480px) {
+            .cart-item {
+                flex-wrap: wrap;
+                position: relative;
+            }
+            
+            .cart-item-image {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .cart-item-info {
+                flex: 1;
+            }
+            
+            .cart-item-total {
+                position: absolute;
+                bottom: 10px;
+                right: 12px;
+                font-size: 0.8rem;
+            }
+            
+            .cart-item-quantity {
+                margin-top: 4px;
+            }
+            
+            .cart-item-quantity button {
+                width: 24px;
+                height: 24px;
+                font-size: 0.8rem;
+            }
+            
+            .delete-btn {
+                width: 24px;
+                height: 24px;
+            }
+        }
+        
+        /* Экран до 375px */
+        @media (max-width: 375px) {
+            .cart-item-image {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .cart-item-image img {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .cart-item-info h4 {
+                font-size: 0.75rem;
+                padding-right: 60px;
+            }
+            
+            .cart-item-total {
+                font-size: 0.75rem;
+            }
+            
+            .cart-summary {
+                padding: 1rem;
+            }
+            
+            .summary-row {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <img src="images/loader1.gif" alt="Загрузка" class="preloader-gif" id="preloaderGif">
+        <div class="preloader-text">ПЁСиКОТ</div>
+        <div class="preloader-subtext" id="loadingText">Загрузка корзины...</div>
+        <div class="preloader-tip" id="loadingTip">🐾 Для ваших питомцев только лучшее</div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+        <nav class="nav-links">
+            <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> <span class="nav-text">Каталог</span></a>
+            <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+            <a href="profile.html" id="profileLink"><img src="images/user.png" class="icon" alt="Профиль"> <span class="nav-text">Профиль</span></a>
+            <a href="admin.html" id="adminLink" style="display:none;" class="admin-link"><img src="images/admin.png" class="icon" alt="Админка"> <span class="nav-text">Админка</span></a>
+            <a href="login.html" id="loginLink"><img src="images/login.png" class="icon" alt="Вход"> <span class="nav-text">Вход</span></a>
+            <a href="#" id="logoutBtn" style="display:none;"><img src="images/logout.png" class="icon" alt="Выход"> <span class="nav-text">Выйти</span></a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>🛒 Корзина</h1>
+    
+    <div id="authWarning" class="auth-warning" style="display:none;"></div>
+    
+    <div class="cart-layout">
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-summary">
+            <h3>📊 Итого</h3>
+            <div class="summary-row">
+                <span>Товары:</span>
+                <span id="subtotal">0 ₽</span>
+            </div>
+            <div class="summary-row">
+                <span>🚚 Доставка:</span>
+                <span id="deliveryPrice">250 ₽</span>
+            </div>
+            <div class="summary-row total">
+                <span>💰 К оплате:</span>
+                <span id="total">0 ₽</span>
+            </div>
+            <a href="#" id="checkoutBtn" class="btn-checkout">✅ Оформить заказ</a>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>ПЁСиКОТ — интернет-магазин зоотоваров</p>
+    </div>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCbY2-UqfVaPtl5UeU6lDl4yiCIVHumlXI",
+        authDomain: "petshop-82450.firebaseapp.com",
+        projectId: "petshop-82450",
+        storageBucket: "petshop-82450.firebasestorage.app",
+        messagingSenderId: "915199184769",
+        appId: "1:915199184769:web:ad9dae9f01e0797b29e280"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+    window.auth = firebase.auth();
+</script>
+
+<script src="js/firebase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+    // Обработчик кнопки оформления заказа
+    document.getElementById('checkoutBtn').addEventListener('click', async (e) => {
+        e.preventDefault();
+        
+        const user = await getCurrentUser();
+        
+        if (!user) {
+            alert('⚠️ Для оформления заказа необходимо войти в аккаунт!');
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        let cart = await getCart(user.id);
+        if (!cart || cart.length === 0) {
+            alert('🛒 Корзина пуста');
+            return;
+        }
+        
+        sessionStorage.setItem('checkout_cart', JSON.stringify(cart));
+        sessionStorage.setItem('checkout_user', JSON.stringify(user));
+        
+        window.location.href = 'checkout.html';
+    });
+    
+    // Ротация прелоадера
+    const gifList = ['images/loader1.gif','images/loader2.gif','images/loader3.gif','images/loader4.gif','images/loader5.gif'];
+    const loadingTexts = ['Загрузка корзины...','Подготовка...','Проверка товаров...','Всё для ваших питомцев...'];
+    const tips = ['🐾 Кошки обожают игрушки-мышки!','🐶 Собакам нужны ежедневные прогулки','🐹 Грызуны любят лабиринты','🐦 Попугаям нужны зеркала','🐟 Рыбкам важен чистый аквариум'];
+    let idx = 0;
+    const gifEl = document.getElementById('preloaderGif');
+    const textEl = document.getElementById('loadingText');
+    const tipEl = document.getElementById('loadingTip');
+    if (gifEl) {
+        const interval = setInterval(() => { idx = (idx+1)%gifList.length; gifEl.src = gifList[idx]; if(textEl) textEl.textContent = loadingTexts[idx%loadingTexts.length]; if(tipEl) tipEl.textContent = tips[idx%tips.length]; }, 1500);
+        window.addEventListener('load', () => { clearInterval(interval); const preloader = document.getElementById('preloader'); if(preloader){ preloader.classList.add('hidden'); setTimeout(()=>preloader.style.display='none',500); } });
+    }
+    window.addEventListener('load', () => { const preloader = document.getElementById('preloader'); if(preloader){ setTimeout(()=>{ preloader.classList.add('hidden'); setTimeout(()=>preloader.style.display='none',500); },800); } });
+</script>
+</body>
+</html>

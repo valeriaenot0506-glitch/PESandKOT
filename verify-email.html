@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПЁСиКОТ - Подтверждение email</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .verify-container {
+            max-width: 500px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+        .verify-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 1px solid #e2e8f0;
+        }
+        .verify-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .verify-title {
+            font-size: 1.5rem;
+            color: #15803d;
+            margin-bottom: 1rem;
+        }
+        .verify-message {
+            color: #475569;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        .btn-resend {
+            background: linear-gradient(135deg, #15803d, #22c55e);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .btn-resend:hover {
+            transform: translateY(-2px);
+        }
+        .status-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+        .status-success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .status-error {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+        <nav class="nav-links">
+            <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> Каталог</a>
+            <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+            <a href="login.html"><img src="images/login.png" class="icon" alt="Вход"> Вход</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="verify-container">
+        <div class="verify-card">
+            <div class="verify-icon">📧</div>
+            <h1 class="verify-title">Подтвердите email</h1>
+            <p class="verify-message">
+                На указанный вами email отправлено письмо с ссылкой для подтверждения.<br>
+                Перейдите по ссылке в письме, чтобы активировать аккаунт.
+            </p>
+            <button class="btn-resend" id="resendBtn">📨 Отправить письмо повторно</button>
+            <div id="statusMsg"></div>
+            <p style="margin-top: 1.5rem;">
+                <a href="login.html" style="color: #15803d;">Перейти ко входу →</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>ПЁСиКОТ — интернет-магазин зоотоваров</p>
+    </div>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCbY2-UqfVaPtl5UeU6lDl4yiCIVHumlXI",
+        authDomain: "petshop-82450.firebaseapp.com",
+        projectId: "petshop-82450",
+        storageBucket: "petshop-82450.firebasestorage.app",
+        messagingSenderId: "915199184769",
+        appId: "1:915199184769:web:ad9dae9f01e0797b29e280"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.auth = firebase.auth();
+</script>
+
+<script>
+    const resendBtn = document.getElementById('resendBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    
+    resendBtn.addEventListener('click', async () => {
+        const user = auth.currentUser;
+        
+        if (!user) {
+            statusMsg.innerHTML = '<div class="status-message status-error">❌ Пользователь не найден. Возможно, вы не зарегистрированы.</div>';
+            return;
+        }
+        
+        if (user.emailVerified) {
+            statusMsg.innerHTML = '<div class="status-message status-success">✅ Email уже подтверждён! Вы можете войти.</div>';
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+            return;
+        }
+        
+        try {
+            await user.sendEmailVerification();
+            statusMsg.innerHTML = '<div class="status-message status-success">✅ Письмо отправлено! Проверьте вашу почту.</div>';
+        } catch (error) {
+            statusMsg.innerHTML = `<div class="status-message status-error">❌ Ошибка: ${error.message}</div>`;
+        }
+    });
+</script>
+
+<script src="js/cart.js"></script>
+<script>
+    updateCartCount();
+</script>
+</body>
+</html>

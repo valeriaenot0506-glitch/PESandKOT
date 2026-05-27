@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПЁСиКОТ - Доставка и оплата</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .delivery-section {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .delivery-section h2 {
+            color: #15803d;
+            margin-bottom: 1rem;
+            border-left: 4px solid #22c55e;
+            padding-left: 1rem;
+        }
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .delivery-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .delivery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .delivery-card h3 {
+            color: #15803d;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        .delivery-card .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #15803d;
+            margin: 0.5rem 0;
+        }
+        .delivery-card .free {
+            color: #16a34a;
+            font-weight: 700;
+        }
+        .delivery-card .note {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .payment-method {
+            background: #f1f5f9;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-text {
+            background: #dcfce7;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #166534;
+        }
+        @media (max-width: 640px) {
+            .delivery-section {
+                padding: 1.2rem;
+            }
+            .delivery-card h3 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER С РОТАЦИЕЙ GIF -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <img src="images/loader1.gif" alt="Загрузка" class="preloader-gif" id="preloaderGif">
+        <div class="preloader-text">ПЁСиКОТ</div>
+        <div class="preloader-subtext" id="loadingText">Загрузка товаров...</div>
+        <div class="preloader-tip" id="loadingTip">🐾 Для ваших питомцев только лучшее</div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Поиск товаров...">
+            <button id="searchBtn"><img src="images/search.png" class="icon-btn" alt="Найти"></button>
+        </div>
+        <nav class="nav-links">
+            <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> Каталог</a>
+            <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+            <a href="profile.html" id="profileLink"><img src="images/user.png" class="icon" alt="Профиль"> Профиль</a>
+            <a href="admin.html" id="adminLink" style="display:none;" class="admin-link"><img src="images/admin.png" class="icon" alt="Админка"> Админка</a>
+            <a href="login.html" id="loginLink"><img src="images/login.png" class="icon" alt="Вход"> Вход</a>
+            <a href="#" id="logoutBtn" style="display:none;"><img src="images/logout.png" class="icon" alt="Выход"> Выйти</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Доставка и оплата</h1>
+
+    <!-- БЛОК ДОСТАВКИ (только курьер и самовывоз) -->
+    <div class="delivery-section">
+        <h2>🚚 Способы доставки</h2>
+        <div class="delivery-grid">
+            <!-- Курьерская доставка -->
+            <div class="delivery-card">
+                <h3>🚚 Курьерская доставка</h3>
+                <div class="price">250 ₽</div>
+                <p>Доставка по г. Королёву и ближайшим городам Московской области.</p>
+                <p><strong>Сроки:</strong> 1-2 рабочих дня</p>
+                <p><strong>Бесплатно:</strong> при заказе от 1 500 ₽</p>
+                <div class="note">Курьер свяжется с вами за час до прибытия</div>
+            </div>
+            <!-- Самовывоз -->
+            <div class="delivery-card">
+                <h3>🏪 Самовывоз</h3>
+                <div class="price free">Бесплатно</div>
+                <p><strong>Адрес:</strong> г. Королёв, микрорайон Болшево, ул. Пушкинская, д. 15</p>
+                <p><strong>График работы:</strong> Ежедневно 10:00 – 20:00</p>
+                <div class="note">Забрать заказ можно сразу после подтверждения оператором</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- БЛОК ОПЛАТЫ (онлайн / карта курьеру / наличные курьеру) -->
+    <div class="delivery-section">
+        <h2>💳 Способы оплаты</h2>
+        <div class="payment-methods">
+            <span class="payment-method">💳 Оплата онлайн (карта / СБП)</span>
+            <span class="payment-method">💳 Картой курьеру</span>
+            <span class="payment-method">💰 Наличными курьеру</span>
+        </div>
+        <div class="info-text">
+            🔒 Все онлайн-платежи защищены. Мы не храним данные ваших карт — передача информации происходит напрямую платёжному шлюзу.
+        </div>
+    </div>
+
+    <!-- Дополнительная информация по условиям -->
+    <div class="delivery-section">
+        <h2>📌 Важная информация</h2>
+        <ul style="padding-left: 1.5rem; line-height: 1.8; color: #334155;">
+            <li>Заказы, оформленные до 16:00, обрабатываются в день оформления.</li>
+            <li>При сумме заказа от 1500 ₽ — доставка курьером <strong>бесплатная</strong>.</li>
+            <li>Самовывоз доступен сразу после подтверждения заказа менеджером (позвоним вам).</li>
+            <li>Для безналичной оплаты курьеру подойдут карты VISA, MasterCard, МИР.</li>
+            <li>Вы также можете оплатить заказ на сайте банковской картой или через СБП.</li>
+        </ul>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>ПЁСиКОТ</h3>
+                <p>Интернет-магазин зоотоваров</p>
+                <p>С заботой о ваших питомцах с 2022 года</p>
+            </div>
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <p>📍 г. Королёв, микрорайон Болшево, ул. Пушкинская, д. 15</p>
+                <p>📞 +7 (495) 123-45-67</p>
+                <p>✉️ info@pesikot.ru</p>
+                <p>⏰ Ежедневно: 10:00 - 20:00</p>
+            </div>
+            <div class="footer-column">
+                <h3>Информация</h3>
+                <p><a href="about.html">О магазине</a></p>
+                <p><a href="delivery.html">Доставка и оплата</a></p>
+                <p><a href="return.html">Возврат товара</a></p>
+                <p><a href="privacy.html">Политика конфиденциальности</a></p>
+            </div>
+            <div class="footer-column">
+                <h3>Реквизиты</h3>
+                <p>ООО «ПЁСиКОТ»</p>
+                <p>ИНН: 7735195292</p>
+                <p>ОГРН: 1227700374065</p>
+                <p>г. Москва, г. Зеленоград</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCbY2-UqfVaPtl5UeU6lDl4yiCIVHumlXI",
+        authDomain: "petshop-82450.firebaseapp.com",
+        projectId: "petshop-82450",
+        storageBucket: "petshop-82450.firebasestorage.app",
+        messagingSenderId: "915199184769",
+        appId: "1:915199184769:web:ad9dae9f01e0797b29e280"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+    window.auth = firebase.auth();
+</script>
+
+<script src="js/firebase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+    // Обновление корзины и UI
+    updateCartCount();
+    updateAuthUI();
+
+    // Поиск (как на всех страницах)
+    document.getElementById('searchBtn')?.addEventListener('click', function() {
+        let searchVal = document.getElementById('searchInput').value;
+        if (searchVal) window.location.href = 'catalog.html?search=' + encodeURIComponent(searchVal);
+    });
+    document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') document.getElementById('searchBtn').click();
+    });
+
+    // ========== РОТАЦИЯ ПРЕЛОАДЕРА ==========
+    const gifList = [
+        'images/loader1.gif',
+        'images/loader2.gif',
+        'images/loader3.gif',
+        'images/loader4.gif',
+        'images/loader5.gif'
+    ];
+    const loadingTexts = [
+        'Загрузка товаров...',
+        'Подготовка каталога...',
+        'Упаковываем заказы...',
+        'Кормим питомцев...',
+        'Ищем лучшие цены...',
+        'Загружаем игрушки...',
+        'Проверяем наличие...',
+        'Всё для ваших любимцев...'
+    ];
+    const tips = [
+        '🐾 Кошки обожают игрушки-мышки!',
+        '🐶 Собакам нужны ежедневные прогулки',
+        '🐹 Грызуны любят лабиринты и туннели',
+        '🐦 Попугаям нужны зеркала и колокольчики',
+        '🐟 Рыбкам важен чистый аквариум',
+        '💧 Свежая вода — залог здоровья питомца',
+        '🦷 Регулярно чистите зубы животным',
+        '🏠 У питомца должно быть своё место'
+    ];
+
+    let currentIndex = 0;
+    const gifElement = document.getElementById('preloaderGif');
+    const textElement = document.getElementById('loadingText');
+    const tipElement = document.getElementById('loadingTip');
+
+    if (gifElement) {
+        const interval = setInterval(() => {
+            currentIndex = (currentIndex + 1) % gifList.length;
+            gifElement.src = gifList[currentIndex];
+            if (textElement) textElement.textContent = loadingTexts[currentIndex % loadingTexts.length];
+            if (tipElement) tipElement.textContent = tips[currentIndex % tips.length];
+        }, 1500);
+
+        window.addEventListener('load', function() {
+            clearInterval(interval);
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                    setTimeout(() => { preloader.style.display = 'none'; }, 500);
+                }, 500);
+            }
+        });
+    }
+
+    window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+                setTimeout(() => { preloader.style.display = 'none'; }, 500);
+            }, 800);
+        }
+    });
+</script>
+</body>
+</html>

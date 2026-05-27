@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ПЁСиКОТ - Оформление заказа</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .error-message { background: #fee2e2; border-left: 4px solid #dc2626; padding: 1rem; border-radius: 12px; margin-bottom: 1rem; color: #991b1b; }
+        .success-message { background: #dcfce7; border-left: 4px solid #15803d; padding: 1rem; border-radius: 12px; margin-bottom: 1rem; color: #166534; }
+        .cart-item-checkout { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0; font-size: 0.85rem; }
+        .btn-primary { cursor: pointer; width: 100%; border: none; background: linear-gradient(135deg, #15803d, #22c55e); padding: 0.8rem; border-radius: 50px; color: white; font-weight: 600; transition: all 0.2s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(21, 128, 61, 0.3); }
+        .cart-layout { display: grid; grid-template-columns: 1fr 320px; gap: 2rem; margin: 2rem 0; }
+        .cart-summary { background: white; border-radius: 20px; padding: 1.5rem; height: fit-content; position: sticky; top: 100px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .summary-row { display: flex; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid #f1f5f9; }
+        .summary-row.total { font-size: 1.2rem; font-weight: 800; color: #15803d; border-bottom: none; margin-top: 0.5rem; padding-top: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.3rem; font-weight: 500; font-size: 0.85rem; color: #334155; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem; border: 2px solid #e2e8f0; border-radius: 12px; transition: all 0.2s; font-size: 0.9rem; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #22c55e; outline: none; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1); }
+        
+        .payment-card-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border: 1px solid #e2e8f0;
+        }
+        .payment-card-section h3 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e293b;
+        }
+        .card-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 0.8rem;
+        }
+        .card-number-input {
+            font-family: monospace;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        .card-icons {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .card-icons span {
+            font-size: 1.4rem;
+        }
+        .payment-tab {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .payment-tab-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.2s;
+            color: #64748b;
+        }
+        .payment-tab-btn.active {
+            background: linear-gradient(135deg, #15803d, #22c55e);
+            color: white;
+        }
+        .payment-tab-btn:not(.active):hover {
+            background: #e2e8f0;
+            color: #15803d;
+        }
+        .payment-content {
+            display: none;
+        }
+        .payment-content.active {
+            display: block;
+        }
+        .pay-method-desc {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 0.3rem;
+        }
+        .secure-badge {
+            background: #dcfce7;
+            padding: 0.5rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            color: #166534;
+        }
+        .promo-row {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .promo-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .promo-input-group input {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .promo-input-group button {
+            background: #15803d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .promo-input-group button:hover {
+            background: #166534;
+        }
+        .promo-status {
+            font-size: 0.7rem;
+        }
+        
+        /* Блоки ошибок и предупреждений */
+        .auth-required {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        .auth-required h3 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+        .auth-required p {
+            color: #92400e;
+            margin-bottom: 1rem;
+        }
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .auth-buttons a {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .auth-buttons .btn-login {
+            background: #f59e0b;
+            color: white;
+        }
+        .auth-buttons .btn-register {
+            background: #64748b;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .cart-layout { grid-template-columns: 1fr; }
+            .card-row { grid-template-columns: 1fr; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <img src="images/loader1.gif" alt="Загрузка" class="preloader-gif" id="preloaderGif">
+        <div class="preloader-text">ПЁСиКОТ</div>
+        <div class="preloader-subtext" id="loadingText">Загрузка...</div>
+        <div class="preloader-tip" id="loadingTip">🐾 Для ваших питомцев только лучшее</div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+        <nav class="nav-links">
+            <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> Каталог</a>
+            <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+            <a href="profile.html" id="profileLink"><img src="images/user.png" class="icon" alt="Профиль"> Профиль</a>
+            <a href="admin.html" id="adminLink" style="display:none;" class="admin-link"><img src="images/admin.png" class="icon" alt="Админка"> Админка</a>
+            <a href="login.html" id="loginLink"><img src="images/login.png" class="icon" alt="Вход"> Вход</a>
+            <a href="#" id="logoutBtn" style="display:none;"><img src="images/logout.png" class="icon" alt="Выход"> Выйти</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Блок для неавторизованных пользователей -->
+    <div id="notAuthorizedBlock" class="auth-required" style="display:none;">
+        <h3>🔒 Требуется авторизация</h3>
+        <p>Для оформления заказа необходимо войти в свой аккаунт или зарегистрироваться.</p>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn-login">🚪 Войти</a>
+            <a href="register.html" class="btn-register">📝 Зарегистрироваться</a>
+        </div>
+    </div>
+    
+    <!-- Блок для пустой корзины -->
+    <div id="emptyCartBlock" class="auth-required" style="display:none;">
+        <h3>🛒 Корзина пуста</h3>
+        <p>Добавьте товары в корзину, чтобы оформить заказ.</p>
+        <div class="auth-buttons">
+            <a href="catalog.html" class="btn-login">📦 Перейти в каталог</a>
+        </div>
+    </div>
+    
+    <!-- Блок оформления заказа (показывается только авторизованным с товарами) -->
+    <div id="checkoutFormContainer" style="display:none;">
+        <h1>📝 Оформление заказа</h1>
+        
+        <div id="orderMessage"></div>
+        
+        <div class="cart-layout">
+            <div>
+                <div class="form-group">
+                    <label>ФИО *</label>
+                    <input type="text" id="fullName" required placeholder="Иванов Иван Иванович">
+                </div>
+                <div class="form-group">
+                    <label>Телефон *</label>
+                    <input type="tel" id="phone" required placeholder="+7 (999) 123-45-67">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="email" required placeholder="example@mail.ru">
+                </div>
+                <div class="form-group">
+                    <label>Адрес доставки *</label>
+                    <textarea id="address" rows="2" required placeholder="г. Москва, ул. Примерная, д. 1, кв. 1"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Способ доставки</label>
+                    <select id="deliveryMethod">
+                        <option value="courier">🚚 Курьером (250 ₽)</option>
+                        <option value="pickup">🏪 Самовывоз (бесплатно)</option>
+                    </select>
+                </div>
+                
+                <div class="payment-tab">
+                    <button class="payment-tab-btn active" data-pay="online">💳 Оплата онлайн</button>
+                    <button class="payment-tab-btn" data-pay="card_courier">💳 Картой курьеру</button>
+                    <button class="payment-tab-btn" data-pay="cash">💰 Наличными курьеру</button>
+                </div>
+
+                <div id="payOnline" class="payment-content active">
+                    <div class="payment-card-section">
+                        <h3>💳 Данные банковской карты</h3>
+                        <div class="card-icons">
+                            <span>💳 VISA</span>
+                            <span>💳 MasterCard</span>
+                            <span>💳 МИР</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Номер карты</label>
+                            <input type="text" id="cardNumber" class="card-number-input" placeholder="0000 0000 0000 0000" maxlength="19">
+                        </div>
+                        <div class="card-row">
+                            <div class="form-group">
+                                <label>Срок действия (ММ/ГГ)</label>
+                                <input type="text" id="cardExpiry" placeholder="ММ/ГГ" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV / CVC</label>
+                                <input type="password" id="cardCvv" placeholder="***" maxlength="3">
+                            </div>
+                            <div class="form-group">
+                                <label>Владелец карты</label>
+                                <input type="text" id="cardHolder" placeholder="IVAN IVANOV">
+                            </div>
+                        </div>
+                        <div class="secure-badge">
+                            🔒 Платёж защищён. Данные карты не сохраняются.
+                        </div>
+                    </div>
+                </div>
+
+                <div id="payCardCourier" class="payment-content">
+                    <div class="payment-card-section">
+                        <h3>💳 Оплата картой при получении</h3>
+                        <p style="font-size:0.85rem; color:#475569;">Оплата банковской картой курьеру при вручении заказа.</p>
+                        <div class="secure-badge">✅ Бесконтактная оплата доступна</div>
+                    </div>
+                </div>
+
+                <div id="payCash" class="payment-content">
+                    <div class="payment-card-section">
+                        <h3>💰 Оплата наличными курьеру</h3>
+                        <p style="font-size:0.85rem; color:#475569;">Подготовьте точную сумму к приезду курьера.</p>
+                        <div class="secure-badge">📄 Не забудьте взять чек</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Комментарий к заказу</label>
+                    <textarea id="comment" rows="2" placeholder="Дополнительная информация..."></textarea>
+                </div>
+                <button class="btn-primary" id="submitOrderBtn">✅ Подтвердить заказ</button>
+            </div>
+
+            <div class="cart-summary">
+                <h3>🛍️ Ваш заказ</h3>
+                <div id="orderItems"></div>
+                <div class="summary-row promo-row">
+                    <span>🎟️ Промокод:</span>
+                    <div class="promo-input-group">
+                        <input type="text" id="promoCodeInput" placeholder="Введите код">
+                        <button onclick="applyPromoCode()">Применить</button>
+                    </div>
+                    <div id="promoStatus" class="promo-status"></div>
+                </div>
+                <div class="summary-row">
+                    <span>💸 Скидка:</span>
+                    <span id="discountAmount">0 ₽</span>
+                </div>
+                <div class="summary-row">
+                    <span>🚚 Доставка:</span>
+                    <span id="deliveryAmount">0 ₽</span>
+                </div>
+                <div class="summary-row total">
+                    <span>💰 Итого:</span>
+                    <span id="checkoutTotal">0 ₽</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>ПЁСиКОТ — интернет-магазин зоотоваров</p>
+    </div>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCbY2-UqfVaPtl5UeU6lDl4yiCIVHumlXI",
+        authDomain: "petshop-82450.firebaseapp.com",
+        projectId: "petshop-82450",
+        storageBucket: "petshop-82450.firebasestorage.app",
+        messagingSenderId: "915199184769",
+        appId: "1:915199184769:web:ad9dae9f01e0797b29e280"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+    window.auth = firebase.auth();
+</script>
+
+<script src="js/firebase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+    let cartItems = [];
+    let currentUser = null;
+    let currentPromo = null;
+    let currentPromoDiscount = 0;
+
+    // ========== ВАЛИДАЦИЯ КАРТЫ ==========
+    function formatCardNumber(value) {
+        let v = value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+        let parts = [];
+        for (let i = 0; i < v.length && i < 16; i += 4) {
+            parts.push(v.substring(i, i + 4));
+        }
+        return parts.join(' ');
+    }
+
+    function formatExpiry(value) {
+        let v = value.replace(/[^0-9]/g, '');
+        if (v.length >= 2) return v.substring(0, 2) + '/' + v.substring(2, 4);
+        return v;
+    }
+
+    function validateCard() {
+        const cardNum = document.getElementById('cardNumber').value.replace(/\s/g, '');
+        const expiry = document.getElementById('cardExpiry').value;
+        const cvv = document.getElementById('cardCvv').value;
+        const holder = document.getElementById('cardHolder').value.trim();
+        
+        if (cardNum.length < 16) return 'Введите полный номер карты (16 цифр)';
+        if (!/^\d{16}$/.test(cardNum)) return 'Номер карты должен содержать только цифры';
+        if (!/^\d{2}\/\d{2}$/.test(expiry)) return 'Введите срок действия в формате ММ/ГГ';
+        
+        let [month, year] = expiry.split('/');
+        let now = new Date();
+        let currentYear = now.getFullYear() % 100;
+        let currentMonth = now.getMonth() + 1;
+        
+        if (parseInt(month) < 1 || parseInt(month) > 12) return 'Неверный месяц';
+        if (parseInt(year) < currentYear || (parseInt(year) === currentYear && parseInt(month) < currentMonth)) {
+            return 'Срок действия карты истёк';
+        }
+        if (!/^\d{3}$/.test(cvv)) return 'CVV должен содержать 3 цифры';
+        if (holder.length < 3) return 'Укажите имя владельца карты';
+        return null;
+    }
+
+    // ========== ПРОМОКОДЫ ==========
+    async function applyPromoCode() {
+        const promoInput = document.getElementById('promoCodeInput');
+        const code = promoInput.value.trim();
+        
+        if (!code) {
+            currentPromo = null;
+            currentPromoDiscount = 0;
+            document.getElementById('promoStatus').innerHTML = '';
+            updateTotal();
+            return;
+        }
+        
+        const subtotal = cartItems.reduce((sum, i) => sum + (i.price || 0) * (i.quantity || 1), 0);
+        
+        try {
+            const result = await getPromoCodeByCode(code);
+            
+            if (!result.valid) {
+                currentPromo = null;
+                currentPromoDiscount = 0;
+                document.getElementById('promoStatus').innerHTML = `<span style="color:#dc2626;">❌ ${result.message}</span>`;
+                updateTotal();
+                return;
+            }
+            
+            const promo = result.promo;
+            
+            if (promo.minOrderAmount > subtotal) {
+                currentPromo = null;
+                currentPromoDiscount = 0;
+                document.getElementById('promoStatus').innerHTML = `<span style="color:#dc2626;">❌ Минимальная сумма заказа: ${promo.minOrderAmount.toLocaleString()} ₽</span>`;
+                updateTotal();
+                return;
+            }
+            
+            let discount = 0;
+            if (promo.discountType === 'percentage') {
+                discount = subtotal * (promo.discountValue / 100);
+                if (promo.maxDiscount) {
+                    discount = Math.min(discount, promo.maxDiscount);
+                }
+            } else {
+                discount = promo.discountValue;
+                if (discount > subtotal) discount = subtotal;
+            }
+            
+            currentPromo = promo;
+            currentPromoDiscount = discount;
+            document.getElementById('promoStatus').innerHTML = `<span style="color:#15803d;">✅ Промокод применён! Скидка: ${discount.toLocaleString()} ₽</span>`;
+            updateTotal();
+        } catch(e) {
+            console.error('Ошибка:', e);
+            document.getElementById('promoStatus').innerHTML = `<span style="color:#dc2626;">❌ Ошибка проверки промокода</span>`;
+        }
+    }
+
+    // ========== ОСНОВНАЯ ЛОГИКА ==========
+    async function initCheckout() {
+        // ПОЛУЧАЕМ ТЕКУЩЕГО ПОЛЬЗОВАТЕЛЯ
+        currentUser = await getCurrentUser();
+        
+        // ПРОВЕРКА АВТОРИЗАЦИИ - САМОЕ ВАЖНОЕ!
+        if (!currentUser) {
+            document.getElementById('notAuthorizedBlock').style.display = 'block';
+            document.getElementById('emptyCartBlock').style.display = 'none';
+            document.getElementById('checkoutFormContainer').style.display = 'none';
+            return;
+        }
+        
+        // ПОЛУЧАЕМ КОРЗИНУ ИЗ FIRESTORE (только авторизованные имеют корзину в БД)
+        cartItems = await getCart(currentUser.id);
+        
+        // ПРОВЕРКА НАЛИЧИЯ ТОВАРОВ В КОРЗИНЕ
+        if (!cartItems || cartItems.length === 0) {
+            document.getElementById('notAuthorizedBlock').style.display = 'none';
+            document.getElementById('emptyCartBlock').style.display = 'block';
+            document.getElementById('checkoutFormContainer').style.display = 'none';
+            return;
+        }
+        
+        // ВСЁ ХОРОШО - ПОКАЗЫВАЕМ ФОРМУ ОФОРМЛЕНИЯ
+        document.getElementById('notAuthorizedBlock').style.display = 'none';
+        document.getElementById('emptyCartBlock').style.display = 'none';
+        document.getElementById('checkoutFormContainer').style.display = 'block';
+        
+        // Заполняем поля данными пользователя
+        if (currentUser.name) document.getElementById('fullName').value = currentUser.name;
+        if (currentUser.phone) document.getElementById('phone').value = currentUser.phone;
+        if (currentUser.email) document.getElementById('email').value = currentUser.email;
+        if (currentUser.address) document.getElementById('address').value = currentUser.address;
+        
+        renderOrderItems();
+        updateTotal();
+        
+        document.getElementById('deliveryMethod').addEventListener('change', updateTotal);
+    }
+
+    function renderOrderItems() {
+        const container = document.getElementById('orderItems');
+        if (!container) return;
+        
+        let html = '';
+        for (let item of cartItems) {
+            let itemTotal = (item.price || 0) * (item.quantity || 1);
+            html += `<div class="cart-item-checkout">
+                <span>${escapeHtml(item.name)} x${item.quantity}</span>
+                <span>${itemTotal.toLocaleString()} ₽</span>
+            </div>`;
+        }
+        container.innerHTML = html;
+    }
+
+    function updateTotal() {
+        let subtotal = cartItems.reduce((sum, i) => sum + (i.price || 0) * (i.quantity || 1), 0);
+        const deliveryPrice = document.getElementById('deliveryMethod').value === 'courier' ? 250 : 0;
+        const discount = currentPromoDiscount;
+        const total = subtotal - discount + deliveryPrice;
+        
+        document.getElementById('discountAmount').textContent = `${Math.floor(discount).toLocaleString()} ₽`;
+        document.getElementById('deliveryAmount').textContent = `${deliveryPrice.toLocaleString()} ₽`;
+        document.getElementById('checkoutTotal').textContent = `${Math.floor(total).toLocaleString()} ₽`;
+    }
+
+    async function createOrder() {
+        const fullName = document.getElementById('fullName').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const address = document.getElementById('address').value;
+        const deliveryMethod = document.getElementById('deliveryMethod').value;
+        const comment = document.getElementById('comment').value;
+        const promoCode = document.getElementById('promoCodeInput').value.trim();
+        
+        const activeTab = document.querySelector('.payment-tab-btn.active').dataset.pay;
+        const paymentMethod = activeTab;
+        
+        if (!fullName || !phone || !email || !address) {
+            alert('❌ Заполните все обязательные поля');
+            return;
+        }
+        
+        // Проверка карты для онлайн-оплаты
+        if (paymentMethod === 'online') {
+            const cardError = validateCard();
+            if (cardError) {
+                alert(`❌ Ошибка в данных карты:\n${cardError}`);
+                return;
+            }
+        }
+        
+        let subtotal = cartItems.reduce((sum, i) => sum + (i.price || 0) * (i.quantity || 1), 0);
+        const deliveryPrice = deliveryMethod === 'courier' ? 250 : 0;
+        const discount = currentPromoDiscount;
+        const total = subtotal - discount + deliveryPrice;
+        
+        // Используем промокод
+        if (currentPromo && currentPromo.code === promoCode.toUpperCase()) {
+            await usePromoCode(promoCode, currentUser.id);
+        }
+        
+        const order = {
+            userId: currentUser.id,
+            userEmail: currentUser.email,
+            userName: currentUser.name,
+            fullName, phone, email, address, deliveryMethod, paymentMethod, comment,
+            items: cartItems.map(item => ({ 
+                productId: item.productId, 
+                name: item.name, 
+                price: item.price, 
+                quantity: item.quantity 
+            })),
+            subtotal, discount: Math.floor(discount), deliveryPrice, total: Math.floor(total),
+            promoCode: promoCode || null,
+            status: 'new', 
+            createdAt: new Date().toISOString()
+        };
+        
+        try {
+            // Имитация оплаты
+            if (paymentMethod === 'online') {
+                await new Promise(resolve => setTimeout(resolve, 800));
+            }
+            
+            const docRef = await db.collection('orders').add(order);
+            
+            // ОЧИЩАЕМ КОРЗИНУ ПОСЛЕ ЗАКАЗА
+            await db.collection('carts').doc(currentUser.id).set({ 
+                userId: currentUser.id, 
+                items: [], 
+                updatedAt: new Date().toISOString() 
+            });
+            
+            // Очищаем локальную корзину
+            cartItems = [];
+            
+            const paymentText = paymentMethod === 'online' ? 'Онлайн картой' : 
+                                paymentMethod === 'card_courier' ? 'Картой курьеру' : 'Наличными курьеру';
+            
+            alert(`✅ Заказ #${docRef.id.slice(-6)} успешно оформлен!\nСумма: ${Math.floor(total).toLocaleString()} ₽\nСпособ оплаты: ${paymentText}`);
+            window.location.href = 'profile.html';
+        } catch (error) {
+            console.error('❌ Ошибка:', error);
+            alert('❌ Ошибка при оформлении заказа: ' + error.message);
+        }
+    }
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return String(text).replace(/[&<>]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : '&gt;');
+    }
+
+    // ========== ОБРАБОТЧИКИ СОБЫТИЙ ==========
+    document.querySelectorAll('.payment-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.payment-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const payType = btn.dataset.pay;
+            document.querySelectorAll('.payment-content').forEach(content => content.classList.remove('active'));
+            if (payType === 'online') document.getElementById('payOnline').classList.add('active');
+            if (payType === 'card_courier') document.getElementById('payCardCourier').classList.add('active');
+            if (payType === 'cash') document.getElementById('payCash').classList.add('active');
+        });
+    });
+
+    // Форматирование полей карты
+    document.getElementById('cardNumber')?.addEventListener('input', function(e) {
+        let val = e.target.value.replace(/\s/g, '');
+        if (val.length > 16) val = val.slice(0, 16);
+        this.value = formatCardNumber(val);
+    });
+    
+    document.getElementById('cardExpiry')?.addEventListener('input', function(e) {
+        let val = e.target.value.replace(/[^0-9]/g, '');
+        if (val.length > 4) val = val.slice(0, 4);
+        this.value = formatExpiry(val);
+    });
+    
+    document.getElementById('cardCvv')?.addEventListener('input', function(e) {
+        let val = e.target.value.replace(/[^0-9]/g, '');
+        if (val.length > 3) val = val.slice(0, 3);
+        this.value = val;
+    });
+
+    document.getElementById('submitOrderBtn').onclick = createOrder;
+    window.applyPromoCode = applyPromoCode;
+    
+    document.getElementById('promoCodeInput')?.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') applyPromoCode();
+    });
+
+    // ЗАПУСКАЕМ
+    initCheckout();
+    updateCartCount();
+    updateAuthUI();
+
+    // Ротация прелоадера
+    const gifList = ['images/loader1.gif','images/loader2.gif','images/loader3.gif','images/loader4.gif','images/loader5.gif'];
+    const loadingTexts = ['Загрузка...','Подготовка...','Проверка заказа...','Всё для ваших питомцев...'];
+    const tips = ['🐾 Кошки обожают игрушки-мышки!','🐶 Собакам нужны ежедневные прогулки','🐹 Грызуны любят лабиринты','🐦 Попугаям нужны зеркала','🐟 Рыбкам важен чистый аквариум'];
+    let idx = 0;
+    const gifEl = document.getElementById('preloaderGif');
+    const textEl = document.getElementById('loadingText');
+    const tipEl = document.getElementById('loadingTip');
+    if (gifEl) {
+        const interval = setInterval(() => { idx = (idx+1)%gifList.length; gifEl.src = gifList[idx]; if(textEl) textEl.textContent = loadingTexts[idx%loadingTexts.length]; if(tipEl) tipEl.textContent = tips[idx%tips.length]; }, 1500);
+        window.addEventListener('load', () => { clearInterval(interval); const preloader = document.getElementById('preloader'); if(preloader){ preloader.classList.add('hidden'); setTimeout(()=>preloader.style.display='none',500); } });
+    }
+    window.addEventListener('load', () => { const preloader = document.getElementById('preloader'); if(preloader){ setTimeout(()=>{ preloader.classList.add('hidden'); setTimeout(()=>preloader.style.display='none',500); },800); } });
+</script>
+</body>
+</html>

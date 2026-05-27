@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПЁСиКОТ - Вход</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .password-wrapper { position: relative; display: flex; align-items: center; }
+        .password-wrapper input { flex: 1; padding-right: 45px; }
+        .toggle-password { position: absolute; right: 12px; cursor: pointer; font-size: 1.2rem; background: none; border: none; }
+        .auth-container { max-width: 420px; margin: 2rem auto; }
+        .auth-card { background: white; border-radius: 24px; padding: 1.8rem; box-shadow: 0 20px 40px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
+        .auth-card h1 { font-size: 1.3rem; margin-bottom: 1rem; text-align: center; }
+        .form-group { margin-bottom: 0.8rem; }
+        .form-group label { display: block; font-size: 0.8rem; margin-bottom: 0.2rem; font-weight: 500; color: #334155; }
+        .form-group input { width: 100%; padding: 0.5rem; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 0.85rem; outline: none; transition: all 0.2s; }
+        .form-group input:focus { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.1); }
+        .btn-primary { width: 100%; text-align: center; cursor: pointer; border: none; }
+        .error-message { background: #fee2e2; color: #dc2626; padding: 0.8rem; border-radius: 12px; margin-bottom: 1rem; text-align: center; font-size: 0.85rem; }
+        .success-message { background: #dcfce7; color: #15803d; padding: 0.8rem; border-radius: 12px; margin-bottom: 1rem; text-align: center; font-size: 0.85rem; }
+        .forgot-link { text-align: right; margin-top: -0.3rem; margin-bottom: 1rem; }
+        .forgot-link a { font-size: 0.7rem; color: #64748b; text-decoration: none; }
+        .forgot-link a:hover { color: #15803d; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <img src="images/loader1.gif" alt="Загрузка" class="preloader-gif" id="preloaderGif">
+        <div class="preloader-text">ПЁСиКОТ</div>
+        <div class="preloader-subtext" id="loadingText">Загрузка...</div>
+        <div class="preloader-tip" id="loadingTip">🐾 Для ваших питомцев только лучшее</div>
+    </div>
+</div>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+        <nav class="nav-links">
+            <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> Каталог</a>
+            <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1>🔑 Вход в аккаунт</h1>
+            
+            <div id="errorMsg" class="error-message" style="display:none;"></div>
+            <div id="successMsg" class="success-message" style="display:none;"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" required>
+                        <span class="toggle-password" onclick="togglePassword('loginPassword', this)">👁️</span>
+                    </div>
+                </div>
+                <div class="forgot-link">
+                    <a href="forgot-password.html">Забыли пароль?</a>
+                </div>
+                <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, #15803d, #22c55e); padding: 0.7rem; border-radius: 50px; color: white; font-weight: 600;">Войти</button>
+            </form>
+            
+            <p style="text-align:center; margin-top:1.5rem;">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>ПЁСиКОТ — интернет-магазин зоотоваров</p>
+    </div>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCbY2-UqfVaPtl5UeU6lDl4yiCIVHumlXI",
+        authDomain: "petshop-82450.firebaseapp.com",
+        projectId: "petshop-82450",
+        storageBucket: "petshop-82450.firebasestorage.app",
+        messagingSenderId: "915199184769",
+        appId: "1:915199184769:web:ad9dae9f01e0797b29e280"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+    window.auth = firebase.auth();
+</script>
+
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+    function togglePassword(fieldId, element) {
+        const input = document.getElementById(fieldId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            element.textContent = '🙈';
+        } else {
+            input.type = 'password';
+            element.textContent = '👁️';
+        }
+    }
+    
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        const errorMsg = document.getElementById('errorMsg');
+        const successMsg = document.getElementById('successMsg');
+        errorMsg.style.display = 'none';
+        successMsg.style.display = 'none';
+        
+        const submitBtn = document.querySelector('#loginForm button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = '⏳ Вход...';
+        submitBtn.disabled = true;
+        
+        const result = await login(email, password);
+        
+        if (result.success) {
+            successMsg.textContent = '✅ Вход выполнен! Перенаправление...';
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        } else {
+            errorMsg.textContent = '❌ ' + result.error;
+            errorMsg.style.display = 'block';
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+    
+    updateCartCount();
+    
+    // Ротация прелоадера
+    const gifList = ['images/loader1.gif','images/loader2.gif','images/loader3.gif','images/loader4.gif','images/loader5.gif'];
+    const loadingTexts = ['Загрузка...','Подготовка...','Проверка...','Всё для ваших питомцев...'];
+    const tips = ['🐾 Кошки обожают игрушки-мышки!','🐶 Собакам нужны ежедневные прогулки','🐹 Грызуны любят лабиринты','🐦 Попугаям нужны зеркала','🐟 Рыбкам важен чистый аквариум'];
+    let idx = 0;
+    const gifEl = document.getElementById('preloaderGif');
+    const textEl = document.getElementById('loadingText');
+    const tipEl = document.getElementById('loadingTip');
+    if (gifEl) {
+        const interval = setInterval(() => { idx = (idx+1)%gifList.length; gifEl.src = gifList[idx]; if(textEl) textEl.textContent = loadingTexts[idx%loadingTexts.length]; if(tipEl) tipEl.textContent = tips[idx%tips.length]; }, 1500);
+        window.addEventListener('load', () => { clearInterval(interval); const preloader = document.getElementById('preloader'); if(preloader){ preloader.classList.add('hidden'); setTimeout(()=>preloader.style.display='none',500); } });
+    }
+    window.addEventListener('load', () => { const preloader = document.getElementById('preloader'); if(preloader){ setTimeout(()=>{ preloader.classList.add('hidden'); setTimeout(()=>preloader.style.display='none',500); },800); } });
+</script>
+<input type="hidden" name="csrf_token" id="csrfToken">
+<script>
+    // Генерация CSRF токена
+document.getElementById('csrfToken').value = sessionStorage.getItem('csrf_token') || generateCSRFToken();
+</script>
+</body>
+</html>

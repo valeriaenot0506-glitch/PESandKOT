@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПЁСиКОТ - Админ панель</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+        .admin-sidebar { width: 260px; background: white; border-radius: 24px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); position: sticky; top: 100px; height: fit-content; }
+        .admin-sidebar a { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem 1rem; color: #334155; text-decoration: none; border-radius: 16px; margin-bottom: 0.5rem; transition: all 0.2s; font-weight: 500; cursor: pointer; }
+        .admin-sidebar a:hover { background: #dcfce7; color: #15803d; transform: translateX(4px); }
+        .admin-sidebar a.active { background: linear-gradient(135deg, #15803d, #22c55e); color: white; }
+        .admin-content { flex: 1; background: white; border-radius: 24px; padding: 1.8rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .stat-card { background: linear-gradient(135deg, #f8fafc, #f1f5f9); padding: 1.2rem; border-radius: 20px; text-align: center; transition: all 0.2s; }
+        .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .stat-card .value { font-size: 2rem; font-weight: 800; color: #15803d; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .product-form { background: #f8fafc; padding: 1.5rem; border-radius: 20px; margin-bottom: 2rem; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.85rem; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.7rem 1rem; border: 2px solid #e2e8f0; border-radius: 16px; outline: none; transition: all 0.2s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1); }
+        .image-preview { width: 120px; height: 120px; background: #e2e8f0; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-top: 0.5rem; overflow: hidden; }
+        .image-preview img { width: 100%; height: 100%; object-fit: cover; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; font-weight: 600; }
+        .product-image-preview { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
+        .btn-edit { background: #eab308; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; margin-right: 5px; }
+        .btn-delete { background: #ef4444; color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+        .filters-bar { background: #f8fafc; padding: 1rem; border-radius: 16px; margin-bottom: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
+        .filter-group { flex: 1; min-width: 150px; }
+        .filter-group label { display: block; font-size: 0.75rem; margin-bottom: 0.3rem; color: #64748b; }
+        .filter-group input, .filter-group select { width: 100%; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 8px; }
+        .filter-buttons { display: flex; gap: 0.5rem; align-items: center; }
+        .edit-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 2000; justify-content: center; align-items: center; }
+        .edit-modal.active { display: flex; }
+        .edit-modal-content { background: white; border-radius: 32px; max-width: 700px; width: 90%; max-height: 85vh; overflow-y: auto; position: relative; padding: 2rem; }
+        .edit-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #dcfce7; }
+        .edit-modal-close { font-size: 2rem; cursor: pointer; color: #64748b; }
+        .edit-modal-close:hover { color: #ef4444; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+        @media (max-width: 768px) {
+            .admin-container { flex-direction: column; }
+            .admin-sidebar { width: 100%; position: static; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+            .admin-sidebar a { flex: 1; justify-content: center; }
+            .admin-header { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">ПЁСи<span>КОТ</span></a>
+        <nav class="nav-links">
+            <a href="catalog.html"><img src="images/catalog.png" class="icon" alt="Каталог"> Каталог</a>
+            <a href="cart.html" class="cart-link"><img src="images/cart.png" class="icon" alt="Корзина"> <span id="cartCount">0</span></a>
+            <a href="profile.html" id="profileLink"><img src="images/user.png" class="icon" alt="Профиль"> Профиль</a>
+            <a href="admin.html" id="adminLink" style="display:none;" class="admin-link"><img src="images/admin.png" class="icon" alt="Админка"> Админка</a>
+            <a href="login.html" id="loginLink"><img src="images/login.png" class="icon" alt="Вход"> Вход</a>
+            <a href="#" id="logoutBtn" style="display:none;"><img src="images/logout.png" class="icon" alt="Выход"> Выйти</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div id="notAdminMsg" style="display:none; text-align:center; padding:3rem;">
+        <h2>⛔ Доступ запрещён</h2>
+        <p>Только для администраторов</p>
+        <a href="index.html" class="btn-primary">Вернуться на главную</a>
+    </div>
+
+    <div id="adminContent" style="display:none;">
+        <div class="admin-container">
+            <div class="admin-sidebar">
+                <a onclick="showAdminSection('dashboard')" id="navDashboard">📊 Дашборд</a>
+                <a onclick="showAdminSection('products')" id="navProducts">📦 Товары</a>
+                <a onclick="showAdminSection('addProduct')" id="navAddProduct">➕ Добавить товар</a>
+                <a onclick="showAdminSection('orders')" id="navOrders">📋 Заказы</a>
+                <a onclick="showAdminSection('users')" id="navUsers">👥 Пользователи</a>
+                <a onclick="showAdminSection('promocodes')" id="navPromocodes">🎟️ Промокоды</a>
+            </div>
+
+            <div class="admin-content">
+                <!-- Дашборд -->
+                <div id="dashboardSection">
+
+                    <div class="admin-header">
+                        <h2>📊 Панель управления</h2>
+                    </div>
+                    <div class="stats-grid" id="statsGrid"></div>
+                </div>
+
+                <!-- Управление товарами -->
+                <div id="productsSection" style="display:none;">
+                    <div class="admin-header">
+                        <h2>📦 Управление товарами</h2>
+                    </div>
+
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <label>🔍 Поиск</label>
+                            <input type="text" id="searchProductsInput" placeholder="По названию или бренду">
+                        </div>
+                        <div class="filter-group">
+                            <label>🐾 Тип питомца</label>
+                            <select id="filterPetTypeSelect">
+                                <option value="all">Все</option>
+                                <option value="cat">🐱 Кошки</option>
+                                <option value="dog">🐶 Собаки</option>
+                                <option value="rodent">🐹 Грызуны</option>
+                                <option value="bird">🐦 Птицы</option>
+                                <option value="fish">🐟 Рыбы</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>📊 Сортировка</label>
+                            <select id="sortProductsSelect">
+                                <option value="id_asc">ID (по возрастанию)</option>
+                                <option value="id_desc">ID (по убыванию)</option>
+                                <option value="name_asc">Название (А-Я)</option>
+                                <option value="name_desc">Название (Я-А)</option>
+                                <option value="price_asc">Цена (сначала дешевле)</option>
+                                <option value="price_desc">Цена (сначала дороже)</option>
+                                <option value="stock_asc">Остаток (сначала меньше)</option>
+                                <option value="stock_desc">Остаток (сначала больше)</option>
+                            </select>
+                        </div>
+                        <div class="filter-buttons">
+                            <button onclick="resetProductsFilters()" style="background:#64748b; color:white; border:none; padding:8px 16px; border-radius:8px; cursor:pointer;">🔄 Сбросить</button>
+                        </div>
+                    </div>
+
+                    <div id="productsList"></div>
+                </div>
+
+                <!-- Добавление товара -->
+                <div id="addProductSection" style="display:none;">
+                    <div class="admin-header">
+                        <h2>➕ Добавить новый товар</h2>
+                    </div>
+                    <div class="product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Название товара *</label>
+                                <input type="text" id="productName" placeholder="Например: Корм Acana для кошек">
+                            </div>
+                            <div class="form-group">
+                                <label>Цена *</label>
+                                <input type="number" id="productPrice" placeholder="2450">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Остаток на складе *</label>
+                                <input type="number" id="productStock" placeholder="15">
+                            </div>
+                            <div class="form-group">
+                                <label>Тип питомца</label>
+                                <select id="productPetType">
+                                    <option value="cat">🐱 Кошка</option>
+                                    <option value="dog">🐶 Собака</option>
+                                    <option value="rodent">🐹 Грызун</option>
+                                    <option value="bird">🐦 Птица</option>
+                                    <option value="fish">🐟 Рыба</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>📂 Категория товара</label>
+                                <select id="productSubcategory">
+                                    <option value="other">📦 Прочее</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Бренд</label>
+                                <input type="text" id="productBrand" placeholder="Acana">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Ссылка на изображение (URL)</label>
+                                <input type="text" id="productImage" placeholder="https://example.com/cat-food.jpg">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="productDescription" rows="3" placeholder="Полнорационный сухой корм для кошек..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Популярный товар?</label>
+                            <select id="productIsPopular">
+                                <option value="false">Нет</option>
+                                <option value="true">Да</option>
+                            </select>
+                        </div>
+                        <div class="image-preview" id="imagePreview"><span>🖼️</span></div>
+                        <button onclick="addProduct()" class="btn-primary" style="margin-top:1rem;">➕ Добавить товар</button>
+                    </div>
+                </div>
+
+                <!-- Заказы -->
+                <div id="ordersSection" style="display:none;">
+                    <div class="admin-header">
+                        <h2>📋 Управление заказами</h2>
+                    </div>
+                    <div id="ordersList"></div>
+                </div>
+
+                <!-- Пользователи -->
+                <div id="usersSection" style="display:none;">
+                    <div class="admin-header">
+                        <h2>👥 Пользователи</h2>
+                    </div>
+                    <div id="usersList"></div>
+                </div>
+
+                <!-- Промокоды -->
+                <div id="promocodesSection" style="display:none;">
+                    <div class="admin-header">
+                        <h2>🎟️ Управление промокодами</h2>
+                        <button onclick="openAddPromoModal()" class="btn-primary" style="margin-top:0;">➕ Добавить промокод</button>
+                    </div>
+                    <div id="promocodesList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Модальное окно для редактирования товара -->
+<div id="editProductModal" class="edit-modal">
+    <div class="edit-modal-content">
+        <div class="edit-modal-header">
+            <h2>✏️ Редактирование товара</h2>
+            <span class="edit-modal-close" onclick="closeEditModal()">&times;</span>
+        </div>
+        <div class="product-form" style="background:transparent; padding:0;">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Название товара *</label>
+                    <input type="text" id="editProductName">
+                </div>
+                <div class="form-group">
+                    <label>Цена *</label>
+                    <input type="number" id="editProductPrice">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Остаток на складе *</label>
+                    <input type="number" id="editProductStock">
+                </div>
+                <div class="form-group">
+                    <label>Тип питомца</label>
+                    <select id="editProductPetType">
+                        <option value="cat">🐱 Кошка</option>
+                        <option value="dog">🐶 Собака</option>
+                        <option value="rodent">🐹 Грызун</option>
+                        <option value="bird">🐦 Птица</option>
+                        <option value="fish">🐟 Рыба</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>📂 Категория товара</label>
+                    <select id="editProductSubcategory">
+                        <option value="other">📦 Прочее</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Бренд</label>
+                    <input type="text" id="editProductBrand">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Ссылка на изображение (URL)</label>
+                    <input type="text" id="editProductImage" placeholder="https://example.com/cat-food.jpg">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="editProductDescription" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Популярный товар?</label>
+                <select id="editProductIsPopular">
+                    <option value="false">Нет</option>
+                    <option value="true">Да</option>
+                </select>
+            </div>
+            <div class="image-preview" id="editImagePreview"><span>🖼️</span></div>
+            <button onclick="saveEditedProduct()" class="btn-primary" style="margin-top:1rem;">💾 Сохранить изменения</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для промокодов -->
+<div id="promoModal" class="edit-modal">
+    <div class="edit-modal-content" style="max-width: 500px;">
+        <div class="edit-modal-header">
+            <h2 id="promoModalTitle">➕ Добавить промокод</h2>
+            <span class="edit-modal-close" onclick="closePromoModal()">&times;</span>
+        </div>
+        <div class="product-form" style="background:transparent; padding:0;">
+            <div class="form-group">
+                <label>Код промокода *</label>
+                <input type="text" id="promoCodeInput" placeholder="Например: SUMMER2024" style="text-transform:uppercase;">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <input type="text" id="promoDescription" placeholder="Скидка 10% на всё">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Тип скидки *</label>
+                    <select id="promoDiscountType">
+                        <option value="percentage">Процент (%)</option>
+                        <option value="fixed">Фиксированная сумма (₽)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Значение скидки *</label>
+                    <input type="number" id="promoDiscountValue" placeholder="10">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Минимальная сумма заказа (₽)</label>
+                    <input type="number" id="promoMinOrder" placeholder="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Максимальная скидка (₽)</label>
+                    <input type="number" id="promoMaxDiscount" placeholder="Не ограничена">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Срок действия (до)</label>
+                    <input type="datetime-local" id="promoExpiresAt">
+                </div>
+                <div class="form-group">
+                    <label>Макс. кол-во использований</label>
+                    <input type="number" id="promoMaxUses" placeholder="Не ограничено">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Лимит на одного пользователя</label>
+                <input type="number" id="promoPerUserLimit" value="1" placeholder="1">
+            </div>
+            <button onclick="savePromoCode()" class="btn-primary" style="margin-top:1rem;">💾 Сохранить промокод</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container">
+        <p>ПЁСиКОТ --- интернет-магазин зоотоваров</p>
+    </div>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCbY2-UqfVaPtl5UeU6lDl4yiCIVHumlXI",
+        authDomain: "petshop-82450.firebaseapp.com",
+        projectId: "petshop-82450",
+        storageBucket: "petshop-82450.firebasestorage.app",
+        messagingSenderId: "915199184769",
+        appId: "1:915199184769:web:ad9dae9f01e0797b29e280"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.db = firebase.firestore();
+    window.auth = firebase.auth();
+    console.log('✅ Firebase инициализирован');
+</script>
+
+<script src="js/firebase-db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/categories-config.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>
